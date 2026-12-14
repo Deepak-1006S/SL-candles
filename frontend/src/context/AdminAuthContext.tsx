@@ -1,4 +1,3 @@
-
 import {
   createContext,
   useCallback,
@@ -7,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-
+import { useLocation } from 'react-router-dom';
 import { adminMe } from '../api/admin';
 import type { AdminProfile } from '../types';
 
@@ -27,6 +26,8 @@ export function AdminAuthProvider({
 }: {
   children: ReactNode;
 }) {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith('/admin');
   const [admin, setAdmin] = useState<AdminProfile | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -44,32 +45,10 @@ export function AdminAuthProvider({
   }, []);
 
   useEffect(() => {
-    let active = true;
-
-    async function checkAuthentication() {
-      try {
-        const res = await adminMe();
-
-        if (active) {
-          setAdmin(res.admin);
-        }
-      } catch {
-        if (active) {
-          setAdmin(null);
-        }
-      } finally {
-        if (active) {
-          setLoading(false);
-        }
-      }
+    if (isAdminRoute) {
+      void refresh();
     }
-
-    checkAuthentication();
-
-    return () => {
-      active = false;
-    };
-  }, []);
+  }, [isAdminRoute, refresh]);
 
   return (
     <AdminAuthContext.Provider

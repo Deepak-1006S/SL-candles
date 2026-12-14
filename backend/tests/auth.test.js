@@ -2,6 +2,7 @@ import request from 'supertest';
 import { createApp } from '../src/app.js';
 import { startTestDB, stopTestDB, clearTestDB } from './setup.js';
 import { createAdmin } from './helpers.js';
+import { getAuthCookieOptions } from '../src/utils/cookies.js';
 
 const app = createApp();
 
@@ -18,6 +19,15 @@ afterEach(async () => {
 });
 
 describe('Admin authentication', () => {
+  test('uses secure cross-origin cookie options in production', () => {
+    expect(getAuthCookieOptions('production')).toEqual({
+      httpOnly: true,
+      secure: true,
+      sameSite: 'none',
+      path: '/',
+    });
+  });
+
   test('rejects an email not on the admin allowlist', async () => {
     await createAdmin();
     const res = await request(app)
@@ -80,9 +90,18 @@ describe('Admin authentication', () => {
     const agent = request.agent(app);
     await agent.post('/api/auth/login').send({ email: 'deepak1006.dev@gmail.com', password: 'Test@Password123' });
 
+    const me = await agent.get('/api/auth/me');
+    expect(me.status).toBe(200);
+    expect(me.body.admin.email).toBe('deepak1006.dev@gmail.com');
+
     const res = await agent.get('/api/admin/dashboard/overview');
     expect(res.status).toBe(200);
     expect(res.body).toHaveProperty('totalOrders');
+  });
+
+  test('rejects admin settings requests without a session', async () => {
+    const res = await request(app).get('/api/admin/settings');
+    expect(res.status).toBe(401);
   });
 
   test('logout clears the session so subsequent requests are unauthorized', async () => {

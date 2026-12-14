@@ -204,7 +204,7 @@ on the login endpoint itself.
 4. In the **Environment** tab, add every variable listed in section 5
    (never commit these — `render.yaml` intentionally leaves the secret
    values out).
-5. Deploy. Note your service URL, e.g. `https://sl-handmade-candles-api.onrender.com`.
+5. Deploy. Note your service URL, e.g. `https://sl-candles.onrender.com`.
 6. Once deployed, open the Render **Shell** tab (or run once locally against
    the Atlas URI) and run `npm run seed` to create the admin accounts and
    sample products.
@@ -216,10 +216,10 @@ on the login endpoint itself.
 2. Framework preset: Vite. Vercel will read `vercel.json` for the SPA
    rewrite rule.
 3. Add environment variables:
-   - `VITE_API_URL` = your Render backend URL + `/api`
-   - `VITE_SITE_URL` = your Vercel production URL (e.g. `https://sl-handmade-candles.vercel.app`)
+   - `VITE_API_URL` = `https://sl-candles.onrender.com/api`
+   - `VITE_SITE_URL` = your Vercel production URL (e.g. `https://slcandles.vercel.app`)
 4. Deploy. Then go back to Render and set `CLIENT_URL` (and optionally
-   `SITE_URL`) to this Vercel URL, and redeploy the backend so CORS and
+   `SITE_URL`) to `https://slcandles.vercel.app`, and redeploy the backend so CORS and
    cookies are configured for your real domain.
 
 ### HTTPS, Cookies & CORS in Production
