@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ivory text-brown-800 font-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-brown-800 text-ivory hover:bg-brown-700 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply btn border border-brown-800 bg-transparent text-brown-800 hover:bg-brown-800 hover:text-ivory;
+  }
+
+  .btn-gold {
+    @apply btn bg-gold-500 text-ivory hover:bg-gold-600 active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-beige-300 bg-white px-4 py-2.5 text-sm text-brown-800 placeholder:text-brown-600/50 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500;
+  }
+
+  .label-field {
+    @apply mb-1.5 block text-sm font-medium text-brown-700;
+  }
+
+  .card {
+    @apply rounded-xl2 bg-white shadow-card;
+  }
+
+  .section-heading {
+    @apply font-display text-3xl font-semibold text-brown-800 sm:text-4xl;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.5s ease-out both;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Simple shimmer used for loading skeletons */
+.skeleton {
+  @apply animate-pulse bg-beige-200;
+}

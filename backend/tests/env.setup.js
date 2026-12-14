@@ -1,0 +1,10 @@
+process.env.NODE_ENV = 'test';
+process.env.JWT_SECRET = 'test-secret-do-not-use-in-production';
+process.env.JWT_EXPIRES_IN = '1h';
+process.env.COOKIE_NAME = 'sl_session';
+process.env.CLIENT_URL = 'http://localhost:5173';
+process.env.ADMIN_EMAILS = 'deepak1006.dev@gmail.com,sangeethadeepak05@gmail.com';
+process.env.INITIAL_ADMIN_PASSWORD = 'Test@Password123';
+process.env.DEFAULT_CURRENCY = 'INR';
+process.env.DEFAULT_SHIPPING_CHARGE = '49';
+process.env.DEFAULT_FREE_SHIPPING_THRESHOLD = '999';
