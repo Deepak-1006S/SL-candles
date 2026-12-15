@@ -80,28 +80,32 @@ describe('Admin authentication', () => {
     expect(res.body.error).toMatch(/too many failed attempts/i);
   });
 
-  test('rejects protected admin routes without a session', async () => {
-    const res = await request(app).get('/api/admin/dashboard/overview');
-    expect(res.status).toBe(401);
+  test('rejects protected admin APIs without a session', async () => {
+    const responses = await Promise.all([
+      request(app).get('/api/admin/dashboard/overview'),
+      request(app).get('/api/admin/products'),
+      request(app).get('/api/admin/orders'),
+      request(app).get('/api/admin/settings'),
+    ]);
+
+    expect(responses.map((response) => response.status)).toEqual([401, 401, 401, 401]);
   });
 
-  test('allows access to protected admin routes with a valid session', async () => {
+  test('allows access to protected admin APIs with a valid session', async () => {
     await createAdmin();
     const agent = request.agent(app);
     await agent.post('/api/auth/login').send({ email: 'deepak1006.dev@gmail.com', password: 'Test@Password123' });
 
-    const me = await agent.get('/api/auth/me');
-    expect(me.status).toBe(200);
-    expect(me.body.admin.email).toBe('deepak1006.dev@gmail.com');
+    const responses = await Promise.all([
+      agent.get('/api/auth/me'),
+      agent.get('/api/admin/dashboard/overview'),
+      agent.get('/api/admin/products'),
+      agent.get('/api/admin/orders'),
+      agent.get('/api/admin/settings'),
+    ]);
 
-    const res = await agent.get('/api/admin/dashboard/overview');
-    expect(res.status).toBe(200);
-    expect(res.body).toHaveProperty('totalOrders');
-  });
-
-  test('rejects admin settings requests without a session', async () => {
-    const res = await request(app).get('/api/admin/settings');
-    expect(res.status).toBe(401);
+    expect(responses.map((response) => response.status)).toEqual([200, 200, 200, 200, 200]);
+    expect(responses[0].body.admin.email).toBe('deepak1006.dev@gmail.com');
   });
 
   test('logout clears the session so subsequent requests are unauthorized', async () => {

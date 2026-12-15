@@ -1,6 +1,11 @@
 
+const configuredApiUrl = import.meta.env.VITE_API_URL;
 const API_URL = (
-  import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+  import.meta.env.PROD
+    ? configuredApiUrl?.startsWith('/')
+      ? configuredApiUrl
+      : '/api'
+    : configuredApiUrl || 'http://localhost:5000/api'
 ).replace(/\/+$/, '');
 
 export class ApiError extends Error {

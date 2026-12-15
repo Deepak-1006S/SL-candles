@@ -214,9 +214,9 @@ on the login endpoint itself.
 1. In Vercel, **Import Project** from the same GitHub repo, with root
    directory `frontend`.
 2. Framework preset: Vite. Vercel will read `vercel.json` for the SPA
-   rewrite rule.
+   and API proxy rewrite rules.
 3. Add environment variables:
-   - `VITE_API_URL` = `https://sl-candles.onrender.com/api`
+   - `VITE_API_URL` = `/api`
    - `VITE_SITE_URL` = your Vercel production URL (e.g. `https://slcandles.vercel.app`)
 4. Deploy. Then go back to Render and set `CLIENT_URL` (and optionally
    `SITE_URL`) to `https://slcandles.vercel.app`, and redeploy the backend so CORS and
@@ -226,9 +226,11 @@ on the login endpoint itself.
 
 - Both Render and Vercel serve over HTTPS by default.
 - The backend's auth cookie is set with `secure: true` and
-  `sameSite: 'none'` whenever `NODE_ENV=production`, so it works correctly
-  across the Vercel ⇄ Render cross-origin setup, while still being
+  `sameSite: 'none'` whenever `NODE_ENV=production`, while still being
   `httpOnly` (inaccessible to JavaScript) and never sent over plain HTTP.
+- Vercel proxies `/api/*` to Render, so browser requests and the session
+  cookie remain on the Vercel origin. This avoids third-party-cookie
+  restrictions in browsers.
 - CORS is locked to exactly `CLIENT_URL` with `credentials: true` — not a
   wildcard — so only your deployed frontend can make authenticated requests.
 
